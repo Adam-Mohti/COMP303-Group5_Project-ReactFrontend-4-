@@ -1,4 +1,4 @@
-# COMP303-Group5_Project
+# COMP303-Group5_Project - Online Marketplace Management System
 
 
 
@@ -13,6 +13,137 @@ Each microservice is maintained as an independent project within this repository
 --------------------------------------
 
 
+## 1. Project Overview
+
+This project involves designing and developing a microservices-based **Online Marketplace Management System** that allows sellers to manage products and customers to browse products and place orders.
+
+The system consists of two Spring Boot microservices, a Netflix Eureka Discovery Server, and a React frontend application.
+
+The application uses the following technologies:
+
+- **Spring Boot:** Backend application and API Gateway development.
+- **Spring WebFlux:** Reactive REST API implementation.
+- **MongoDB:** Database management and data persistence.
+- **Thymeleaf:** Server-side presentation layer for the marketplace application.
+- **React + Vite:** Client-side frontend development.
+- **Spring Security:** Authentication and application security.
+- **Netflix Eureka:** Service registration and discovery.
+- **Postman:** API testing.
+- **Unit Testing Tools:** Testing individual application components.
+
+The objective is to develop a distributed application that demonstrates microservices architecture, reactive programming, service discovery, REST API integration, database management, frontend development, and application security.
+
+The entire system must undergo comprehensive testing, including API testing with Postman and unit testing, to ensure functionality, reliability, and overall quality.
+
+
+--------------------------------------
+
+## 2. System Architecture
+
+The application consists of four independent projects:
+
+1. EurekaServer – Service Discovery Server
+2. Microservice1 – Online Marketplace Management System
+3. Microservice2 – REST API Gateway
+4. Microservice3 – React Frontend
+
+### Architecture Overview
+
+```text
+                    USERS
+                      |
+             +--------+--------+
+             |                 |
+             v                 v
+      +--------------+  +--------------+
+      | Microservice1|  | Microservice3|
+      | Thymeleaf UI |  | React UI     |
+      +--------------+  +--------------+
+             |                 |
+             |                 | HTTP Requests
+             |                 |
+             |                 v
+             |          +--------------+
+             |          | Microservice2|
+             |          | REST API     |
+             |          | Gateway      |
+             |          +--------------+
+             |                 |
+             |                 | WebClient
+             |                 |
+             |                 v
+             +-------->+--------------+
+                       | Microservice1|
+                       | Reactive REST|
+                       | APIs          |
+                       +--------------+
+                              |
+                              v
+                           MongoDB
+
+
+                 +----------------------+
+                 |      EurekaServer    |
+                 |   Service Discovery  |
+                 +----------------------+
+                     ^             ^
+                     |             |
+                  Registers     Registers
+                     |             |
+                Microservice1  Microservice2
+```
+
+### Communication Flow
+
+**Microservice1 – Thymeleaf Interface**
+
+- Provides a server-side web interface for managing marketplace information.
+- Communicates directly with Microservice1's application services and database.
+- Does not need to access the API Gateway for its own server-side operations.
+
+**Microservice3 – React Frontend**
+
+- Provides a client-side interface for customers and sellers.
+- Sends HTTP requests to Microservice2.
+- Does not communicate directly with Microservice1's REST APIs.
+
+**Microservice2 – REST API Gateway**
+
+- Receives HTTP requests from the React frontend.
+- Uses WebClient to consume the REST APIs provided by Microservice1.
+- Forwards GET, POST, PUT, and DELETE requests.
+- Returns appropriate responses to the React frontend.
+- Handles communication errors and unavailable services.
+
+**Microservice1 – Marketplace Service**
+
+- Provides reactive REST APIs for sellers, products, customers, and orders.
+- Manages the main application business logic.
+- Stores and retrieves marketplace information using Reactive MongoDB.
+- Provides a Thymeleaf-based web interface.
+
+**EurekaServer – Service Discovery**
+
+- Allows Microservice1 and Microservice2 to register with the discovery server.
+- Provides service discovery functionality.
+- Helps Microservice2 locate Microservice1.
+
+### Example Request Flow
+
+When a customer views products using the React frontend:
+
+1. The customer opens Microservice3.
+2. React sends an HTTP GET request to Microservice2.
+3. Microservice2 receives the request.
+4. Microservice2 uses WebClient to request the products from Microservice1.
+5. Microservice1 retrieves the products from MongoDB using ReactiveMongoRepository.
+6. Microservice1 returns the response to Microservice2.
+7. Microservice2 forwards the response to React.
+8. React displays the products to the customer.
+
+
+--------------------------------------
+
 
 ## 1. Project Structure
 
@@ -21,75 +152,53 @@ Each microservice is maintained as an independent project within this repository
 The repository must follow this exact directory structure:
 
 
-
+```text
 COMP303-Group5_Project/
-
 │
-
 ├── .gitignore
-
 ├── README.md
-
 │
-
 ├── EurekaServer/
-
+│   ├── .project
+│   ├── .classpath
 │   ├── src/
-
 │   ├── pom.xml
-
 │   |── ...
-
 |
-
 ├── Microservice1/
-
+│   ├── .project
+│   ├── .classpath
 │   ├── src/
-
 │   ├── pom.xml
-
 │   |── ...
-
 │
-
 ├── Microservice2/
-
+│   ├── .project
+│   ├── .classpath
 │   ├── src/
-
 │   ├── pom.xml
-
 │   |── ...
-
 │
-
 |── Microservice3/
-
    ├── public/
-   
    ├── src/
-   
    ├── package.json
-   
    ├── package-lock.json
-   
    |── ...
-
+```
 
 
 ### Microservice Assignments
 
 
-
-|Directory-----------|Project-------------------------------|Technology----------|IDE------------------|
-
-|EurekaServer/------|Netfilx Eureka Discovery Server-----|Java Spring Boot----|Eclipse IDE----------|
-
-|Microservice1/-----|Online Marketplace Management---|Java Spring Boot----|Eclipse IDE-----------|
-
-|Microservice2/-----|Rest API Gateway---------------------|Java Spring Boot----|Eclipse IDE-----------|
-
-|Microservice3/-----|React Application---------------------|React + Vite---------|Visual Studio Code--|
-
+```text
+|Directory           |Project                           |Technology         |IDE                  |
+---------------------------------------------------------------------------------------------------
+|EurekaServer/       |Netfilx Eureka Discovery Server   |Java Spring Boot   |Eclipse IDE          |
+|Microservice1/      |Online Marketplace Management     |Java Spring Boot   |Eclipse IDE          |
+|Microservice2/      |Rest API Gateway                  |Java Spring Boot   |Eclipse IDE          |
+|Microservice3/      |React Application                 |React + Vite       |Visual Studio Code   |
+```
 
 
 
@@ -111,47 +220,55 @@ COMP303-Group5_Project/
 
 **Microservice 1 – Spring Boot**
 
-- Implements the Online Marketplace Management functionality.
+- Implements the main marketplace functionality.
 
-- Uses Java Spring Boot.
+- Provides product management for sellers.
 
-- Contains its own user interface.
+- Allows customers to browse products and place orders.
 
-- Provides backend functionality and REST API endpoints.
+- Uses Spring Boot and Spring WebFlux to implement reactive REST APIs.
+
+- Uses MongoDB for data persistence.
+
+- Uses Thymeleaf to develop the server-side presentation layer.
+
+- Implements Spring Security for authentication and authorization.
 
 - Registers with EurekaServer for service discovery.
 
-- Receives API requests forwarded by Microservice 2.
+- Provides the backend API endpoints accessed through Microservice2.
 
 
 
 
 **Microservice 2 – REST API Gateway**
 
+- Implements the REST API Gateway using Spring Boot.
+
 - Acts as the central API entry point for frontend applications.
 
-- Uses Java Spring Boot.
+- Receives HTTP requests from both Microservice1's Thymeleaf interface and Microservice3's React interface.
 
-- Receives HTTP requests from both Microservice 1's UI and Microservice 3's React frontend.
+- Routes incoming API requests to the appropriate Microservice1 endpoints.
 
-- Routes incoming API requests to the appropriate endpoints in Microservice 1.
+- Uses EurekaServer for service discovery where appropriate.
 
-- Uses service discovery through EurekaServer where appropriate.
-
-- Prevents the frontends from needing to communicate directly with the backend application.
+- Prevents frontend applications from needing to communicate directly with backend API endpoints.
 
 
 
 
 **Microservice 3 – React Frontend**
 
-- Implements the React-based user interface.
+- Implements the client-side user interface using React and Vite.
 
-- Uses React and Vite.
+- Provides an alternative interface for customers and sellers.
 
-- Sends HTTP requests to Microservice 2 (REST API Gateway).
+- Sends HTTP requests to Microservice2.
 
-- Does not communicate directly with Microservice 1's backend endpoints.
+- Displays data received through the API Gateway.
+
+- Does not communicate directly with Microservice1's backend API endpoints.
 
 
 
@@ -279,23 +396,18 @@ IMPORTANT:
 Your project should look similar to:
 
 
-
+```text
 COMP303-Group5_Project/
-
 │
-
 └── Microservice1/
-
    ├── src/
-   
-   │   ├── main/
-   
-   │   |── test/
-   
+   │   ├── .project
+   │   ├── .classpath   
+   │   ├── main/   
+   │   |── test/   
    ├── pom.xml
-   
    |── ...
-
+```
 
 
 
@@ -337,7 +449,11 @@ If you have already cloned the repository, do not clone it again into another di
 
 4. Select the appropriate dependencies for the API Gateway implementation.
 
-5. Set the project location to the "   Microservice2" directory inside the cloned repository.
+5. Set the project location to the existing "Microservice2/" directory inside the cloned repository.
+
+6. Ensure that the generated project files are inside "Microservice2/".
+7. 
+8. Configure the Gateway routes to forward requests to Microservice1.
 
 
 
@@ -355,22 +471,18 @@ COMP303-Group5_Project/   Microservice2/
 
 ### Step 3: Verify the project structure
 
+```text
 COMP303-Group5_Project/
-
 │
-
 |── Microservice2/
-
    ├── src/
-   
-   │   ├── main/
-   
-   │   |── test/
-   
-   ├── pom.xml
-   
+   │   ├── .project
+   │   ├── .classpath   
+   │   ├── main/   
+   │   |── test/   
+   ├── pom.xml   
    |── ...
-
+```
 
 
 
@@ -431,7 +543,7 @@ Open the VS Code integrated terminal.
 
 Make sure you are inside the root repository directory:
 
-COMP303-Group5_Project/
+cd COMP303-Group5_Project/
 
 
 
@@ -485,29 +597,26 @@ npm run dev
 
 ### Step 5: Verify the project structure
 
+```text
 COMP303-Group5_Project/
-
 │
-
 |── Microservice3/
-
-   ├── public/
-   
-   ├── src/
-   
-   ├── package.json
-   
-   ├── package-lock.json
-   
-   ├── index.html
-   
+   ├── public/   
+   ├── src/   
+   ├── package.json   
+   ├── package-lock.json   
+   ├── index.html   
    |── vite.config.js
-
+```
 
 
 
 
 IMPORTANT:
+
+- Run the Vite creation command from the repository root.
+
+- Do not run it inside an already existing `Microservice3/` directory.
 
 - Do not upload "node\_modules/".
 
@@ -520,8 +629,38 @@ IMPORTANT:
 --------------------------------------
 
 
+# 4. Eclipse Project Configuration
 
-# 4. Git Workflow
+All Eclipse project configuration files must be stored inside their corresponding project directories.
+
+For example:
+
+```text
+EurekaServer/
+├── .project
+├── .classpath
+├── .settings/
+├── pom.xml
+|── src/
+```
+
+The same structure applies to `Microservice1/` and `Microservice2/`.
+
+**Important rules:**
+
+- Do not store `.project` or `.classpath` in the repository root.
+- Do not ignore `.project` or `.classpath` in `.gitignore`.
+- Shared `.settings/` configurations may be committed when needed.
+- Do not commit Eclipse workspace metadata such as `.metadata/`.
+
+If Eclipse creates project configuration files outside the assigned project directory, correct the project location before committing.
+
+
+--------------------------------------
+
+
+
+# 5. Git Workflow
 
 All developers must follow the same Git workflow to avoid conflicts and maintain a consistent repository.
 
@@ -540,16 +679,14 @@ If you have uncommitted changes, commit or stash them before switching branches.
 
 Each developer must work on their assigned branch.
 
-|Project-----------------| Branch-------------------|
-
-|EurekaServer----------|`feature/eureka-server` 	|
-
-|Microservice 1--------|`feature/microservice1` 	|
-
-|Microservice 2--------|`feature/microservice2` 	|
-
-|Microservice 3--------|`feature/microservice3` 	|
-
+```text
+|Project           | Branch                  |
+----------------------------------------------
+|EurekaServer      |`feature/eureka-server`  |
+|Microservice 1    |`feature/microservice1` 	|
+|Microservice 2    |`feature/microservice2` 	|
+|Microservice 3    |`feature/microservice3` 	|
+```
 
 If you are creating your branch for the first time:
 
@@ -651,7 +788,7 @@ Resolve any merge conflicts before continuing development.
 
 
 
-# 5. Files That Must Not Be Committed
+# 6. Files That Must Not Be Committed
 
 
 
@@ -699,7 +836,7 @@ Do not remove or modify the root ".gitignore" without discussing it with the tea
 
 
 
-# 6. Final Reminders
+# 7. Final Reminders
 
 
 
@@ -715,9 +852,13 @@ Before pushing your changes, verify the following:
 
 - You did not create another ".git" directory.
 
+- Eclipse configuration files are inside their respective project directories.
+
 - You did not commit generated dependencies or build files.
 
-- You are pushing to your assigned branch.
+- You are pushing to your assigned development branch.
+
+- Your changes have been tested before creating a Pull Request.
 
 
 
