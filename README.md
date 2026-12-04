@@ -17,7 +17,7 @@ Each microservice is maintained as an independent project within this repository
 
 This project involves designing and developing a microservices-based **Online Marketplace Management System** that allows sellers to manage products and customers to browse products and place orders.
 
-The system consists of two Spring Boot microservices, a Netflix Eureka Discovery Server, and a React frontend application.
+The system consists of two Spring Boot microservices, a Netflix Eureka Discovery Server, and a React Frontend application.
 
 The application uses the following technologies:
 
@@ -45,7 +45,7 @@ The application consists of four independent projects:
 1. EurekaServer – Service Discovery Server
 2. Microservice1 – Online Marketplace Management System
 3. Microservice2 – REST API Gateway
-4. Microservice3 – React Frontend
+4. ReactFrontend – React Frontend
 
 ### Architecture Overview
 
@@ -55,10 +55,10 @@ The application consists of four independent projects:
              +--------+--------+
              |                 |
              v                 v
-      +--------------+  +--------------+
-      | Microservice1|  | Microservice3|
-      | Thymeleaf UI |  | React UI     |
-      +--------------+  +--------------+
+      +--------------+  +----------------+
+      | Microservice1|  | ReactFrontend |
+      | Thymeleaf UI |  | React UI       |
+      +--------------+  +----------------+
              |                 |
              |                 | HTTP Requests
              |                 |
@@ -75,7 +75,7 @@ The application consists of four independent projects:
              +-------->+--------------+
                        | Microservice1|
                        | Reactive REST|
-                       | APIs          |
+                       | APIs         |
                        +--------------+
                               |
                               v
@@ -101,7 +101,7 @@ The application consists of four independent projects:
 - Communicates directly with Microservice1's application services and database.
 - Does not need to access the API Gateway for its own server-side operations.
 
-**Microservice3 – React Frontend**
+**ReactFrontend – React Frontend Application**
 
 - Provides a client-side interface for customers and sellers.
 - Sends HTTP requests to Microservice2.
@@ -109,10 +109,10 @@ The application consists of four independent projects:
 
 **Microservice2 – REST API Gateway**
 
-- Receives HTTP requests from the React frontend.
+- Receives HTTP requests from the ReactFrontend.
 - Uses WebClient to consume the REST APIs provided by Microservice1.
 - Forwards GET, POST, PUT, and DELETE requests.
-- Returns appropriate responses to the React frontend.
+- Returns appropriate responses to the ReactFrontend.
 - Handles communication errors and unavailable services.
 
 **Microservice1 – Marketplace Service**
@@ -130,9 +130,9 @@ The application consists of four independent projects:
 
 ### Example Request Flow
 
-When a customer views products using the React frontend:
+When a customer views products using the ReactFrontend:
 
-1. The customer opens Microservice3.
+1. The customer opens ReactFrontend.
 2. React sends an HTTP GET request to Microservice2.
 3. Microservice2 receives the request.
 4. Microservice2 uses WebClient to request the products from Microservice1.
@@ -179,7 +179,7 @@ COMP303-Group5_Project/
 │   ├── pom.xml
 │   |── ...
 │
-|── Microservice3/
+|── ReactFrontend/
    ├── public/
    ├── src/
    ├── package.json
@@ -197,7 +197,7 @@ COMP303-Group5_Project/
 |EurekaServer/       |Netfilx Eureka Discovery Server   |Java Spring Boot   |Eclipse IDE          |
 |Microservice1/      |Online Marketplace Management     |Java Spring Boot   |Eclipse IDE          |
 |Microservice2/      |Rest API Gateway                  |Java Spring Boot   |Eclipse IDE          |
-|Microservice3/      |React Application                 |React + Vite       |Visual Studio Code   |
+|ReactFrontend/      |React Application                 |React + Vite       |Visual Studio Code   |
 ```
 
 
@@ -247,7 +247,7 @@ COMP303-Group5_Project/
 
 - Acts as the central API entry point for frontend applications.
 
-- Receives HTTP requests from both Microservice1's Thymeleaf interface and Microservice3's React interface.
+- Receives HTTP requests from both Microservice1's Thymeleaf interface and ReactFrontend's React interface.
 
 - Routes incoming API requests to the appropriate Microservice1 endpoints.
 
@@ -258,7 +258,7 @@ COMP303-Group5_Project/
 
 
 
-**Microservice 3 – React Frontend**
+**React Frontend – ReactFrontend**
 
 - Implements the client-side user interface using React and Vite.
 
@@ -503,11 +503,11 @@ IMPORTANT:
 
 
 
-## C. Microservice 3 – React Frontend (Visual Studio Code)
+## C. React Frontend – ReactFrontend (Visual Studio Code)
 
 
 
-**Assigned directory: "Microservice3/"**
+**Assigned directory: "ReactFrontend/"**
 
 
 
@@ -553,11 +553,11 @@ cd COMP303-Group5_Project/
 
 Execute:
 
-npm create vite@latest Microservice3 -- --template react
+npm create vite@latest ReactFrontend -- --template react
 
 
 
-This creates the React application directly inside the "Microservice3" directory.
+This creates the React application directly inside the "ReactFrontend" directory.
 
 
 
@@ -565,7 +565,7 @@ IMPORTANT:
 
 - Run this command from the root "COMP303-Group5_Project" directory.
 
-- Do not execute it from inside another "Microservice3" directory.
+- Do not execute it from inside another "ReactFrontend" directory.
 
 - Do not create a separate Git repository for the frontend.
 
@@ -575,7 +575,7 @@ IMPORTANT:
 
 Navigate into the project:
 
-cd Microservice3
+cd ReactFrontend
 
 
 
@@ -600,7 +600,7 @@ npm run dev
 ```text
 COMP303-Group5_Project/
 │
-|── Microservice3/
+|── ReactFrontend/
    ├── public/   
    ├── src/   
    ├── package.json   
@@ -616,7 +616,7 @@ IMPORTANT:
 
 - Run the Vite creation command from the repository root.
 
-- Do not run it inside an already existing `Microservice3/` directory.
+- Do not run it inside an already existing `ReactFrontend/` directory.
 
 - Do not upload "node\_modules/".
 
@@ -685,7 +685,7 @@ Each developer must work on their assigned branch.
 |EurekaServer      |`feature/eureka-server`  |
 |Microservice 1    |`feature/microservice1` 	|
 |Microservice 2    |`feature/microservice2` 	|
-|Microservice 3    |`feature/microservice3` 	|
+|React Frontend    |`feature/ReactFrontend` 	|
 ```
 
 If you are creating your branch for the first time:
@@ -726,9 +726,9 @@ git add Microservice1/
 git add Microservice2/
 
 
-**Microservice 3:**
+**React Frontend:**
 
-git add Microservice3/
+git add ReactFrontend/
 
 
 
