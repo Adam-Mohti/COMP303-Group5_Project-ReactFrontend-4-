@@ -23,30 +23,55 @@ The repository must follow this exact directory structure:
 
 
 COMP303-Group5_Project/
+
 │
+
 ├── .gitignore
+
 ├── README.md
+
 │
+
 ├── EurekaServer/
+
 │   ├── src/
+
 │   ├── pom.xml
+
 │   |── ...
+
 |
+
 ├── Microservice1/
+
 │   ├── src/
+
 │   ├── pom.xml
+
 │   |── ...
+
 │
+
 ├── Microservice2/
+
 │   ├── src/
+
 │   ├── pom.xml
+
 │   |── ...
+
 │
+
 |── Microservice3/
+
    ├── public/
+   
    ├── src/
+   
    ├── package.json
+   
    ├── package-lock.json
+   
    |── ...
 
 
@@ -55,12 +80,15 @@ COMP303-Group5_Project/
 
 
 
-|Directory		|Project				|Technology		|IDE			|
------------------------------------------------------------------------------------------------------------------
-|EurekaServer/		|Netfilx Eureka Discovery Server	|Java Spring Boot	|Eclipse IDE		|
-|Microservice1/		|Online Marketplace Management		|Java Spring Boot	|Eclipse IDE		|
-|Microservice2/		|Rest API Gateway			|Java Spring Boot	|Eclipse IDE		|
-|Microservice3/		|React Application			|React + Vite		|Visual Studio Code	|
+|Directory-----------|Project-------------------------------|Technology----------|IDE------------------|
+
+|EurekaServer/------|Netfilx Eureka Discovery Server-----|Java Spring Boot----|Eclipse IDE----------|
+
+|Microservice1/-----|Online Marketplace Management---|Java Spring Boot----|Eclipse IDE-----------|
+
+|Microservice2/-----|Rest API Gateway---------------------|Java Spring Boot----|Eclipse IDE-----------|
+
+|Microservice3/-----|React Application---------------------|React + Vite---------|Visual Studio Code--|
 
 
 
@@ -97,6 +125,7 @@ COMP303-Group5_Project/
 
 
 
+
 **Microservice 2 – REST API Gateway**
 
 - Acts as the central API entry point for frontend applications.
@@ -113,6 +142,7 @@ COMP303-Group5_Project/
 
 
 
+
 **Microservice 3 – React Frontend**
 
 - Implements the React-based user interface.
@@ -122,6 +152,8 @@ COMP303-Group5_Project/
 - Sends HTTP requests to Microservice 2 (REST API Gateway).
 
 - Does not communicate directly with Microservice 1's backend endpoints.
+
+
 
 
 
@@ -161,7 +193,12 @@ All developers must follow these rules:
 
 
 
+
+
+
 --------------------------------------
+
+
 
 
 
@@ -203,6 +240,8 @@ Clone the existing repository using Eclipse:
 
 
 
+
+
 ### Step 2: Create the Spring Boot project
 
 1. Open Spring Tools or the Spring Initializr integration available in Eclipse.
@@ -231,6 +270,8 @@ IMPORTANT:
 
 
 
+
+
 ### Step 3: Verify the project structure
 
 
@@ -240,12 +281,19 @@ Your project should look similar to:
 
 
 COMP303-Group5_Project/
+
 │
+
 └── Microservice1/
+
    ├── src/
+   
    │   ├── main/
+   
    │   |── test/
+   
    ├── pom.xml
+   
    |── ...
 
 
@@ -255,11 +303,15 @@ COMP303-Group5_Project/
 
 
 
+
+
 ## B. Microservice 2 – REST API Gateway (Eclipse IDE)
 
 
 
 **Assigned directory: "   Microservice2/"**
+
+
 
 
 
@@ -304,12 +356,19 @@ COMP303-Group5_Project/   Microservice2/
 ### Step 3: Verify the project structure
 
 COMP303-Group5_Project/
+
 │
+
 |── Microservice2/
+
    ├── src/
+   
    │   ├── main/
+   
    │   |── test/
+   
    ├── pom.xml
+   
    |── ...
 
 
@@ -429,12 +488,19 @@ npm run dev
 COMP303-Group5_Project/
 
 │
+
 |── Microservice3/
+
    ├── public/
+   
    ├── src/
+   
    ├── package.json
+   
    ├── package-lock.json
+   
    ├── index.html
+   
    |── vite.config.js
 
 
@@ -474,12 +540,15 @@ If you have uncommitted changes, commit or stash them before switching branches.
 
 Each developer must work on their assigned branch.
 
-|	Project 	| Branch 			|
----------------------------------------------------------
-| EurekaServer 		| `feature/eureka-server` 	|
-| Microservice 1 	| `feature/microservice1` 	|
-| Microservice 2 	| `feature/microservice2` 	|
-| Microservice 3 	| `feature/microservice3` 	|
+|Project-----------------| Branch-------------------|
+
+|EurekaServer----------|`feature/eureka-server` 	|
+
+|Microservice 1--------|`feature/microservice1` 	|
+
+|Microservice 2--------|`feature/microservice2` 	|
+
+|Microservice 3--------|`feature/microservice3` 	|
 
 
 If you are creating your branch for the first time:
